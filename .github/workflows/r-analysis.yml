@@ -78,7 +78,7 @@ jobs:
           Rscript Scripts/Render_README.R --check
           cmp /tmp/ncrb-committed-readme.md README.md
       - name: Upload generated charts, reports, and data
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ncrb-analysis-results
           path: |
@@ -88,7 +88,7 @@ jobs:
           retention-days: 14
       - name: Upload website for GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: Result/site
 
@@ -105,4 +105,4 @@ jobs:
     steps:
       - name: Publish report and interactive app
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
