@@ -131,6 +131,10 @@
 .table { --bs-table-bg: transparent; font-variant-numeric: tabular-nums; }
 .table > thead > tr > th { font-weight: 650; background: var(--panel); border-color: var(--line); }
 .table > tbody > tr > td { border-color: var(--line); }
+.age-values { width: 100%; max-width: 38rem; margin-top: 1rem; }
+.age-values caption { caption-side: top; color: var(--ink); font-weight: 650; }
+.age-values :is(th, td):not(:first-child) { text-align: right; }
+.age-values tbody th { border-color: var(--line); font-weight: 400; }
 
 .reading-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
 .reading-card h3 { margin: 0 0 0.65rem; font-size: 1.38rem; }

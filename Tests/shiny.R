@@ -8,11 +8,15 @@ local({
         stopifnot(nrow(selected()) == 36, metrics()$cases == 31516,
                   metrics()$victims == 31982, metrics()$children == 1017,
                   nrow(ranking()) == 5, ranking()$state_ut[1] == "Rajasthan",
-                  sum(ages()$count) == 31982)
+                  sum(ages()$count) == 31982, abs(sum(ages()$share) - 100) < 1e-8)
+        age_table <- xml2::read_html(output$age_values$html)
+        age_row <- xml2::xml_find_all(age_table, "//tr[th[@scope='row']='18-<30']/td")
+        stopifnot(identical(xml2::xml_text(age_row), c("21,063", "65.86%")))
         session$setInputs(region = "Union territories")
         stopifnot(nrow(selected()) == 8, metrics()$cases == 1616)
         session$setInputs(region = "All jurisdictions", states = "Goa", proportions = TRUE)
         stopifnot(metrics()$victims == 75, metrics()$child_share == 76,
+                  identical(ages()$value, ages()$share),
                   abs(sum(ages()$value) - 100) < 1e-8, nrow(table_data()) == 1)
         captured <- NULL
         session$sendCustomMessage <- function(type, message) captured <<- list(type = type, message = message)

@@ -28,7 +28,8 @@ app_age_profile <- function(data, proportions = FALSE) {
         tidyr::pivot_longer(dplyr::all_of(age_columns), names_to = "age_group", values_to = "count") |>
         dplyr::mutate(age_group = factor(age_group, levels = age_columns, labels = age_labels)) |>
         dplyr::summarise(count = sum(count), .by = age_group) |>
-        dplyr::mutate(value = if (proportions) 100 * count / sum(count) else count)
+        dplyr::mutate(share = if (sum(count) > 0) 100 * count / sum(count) else NA_real_,
+                      value = if (proportions) share else count)
 }
 
 app_export <- function(data) {

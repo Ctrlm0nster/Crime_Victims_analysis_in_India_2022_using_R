@@ -161,11 +161,27 @@ summary$key_metrics
 
 ## Data and method
 
-The primary source is NCRB's *State/UT-wise Number of Women and Girls Victims of Rape during 2022*, distributed through data.gov.in resource `0a096e81-5a1b-4e23-9f28-1abd1db76d16`.
+The primary source is NCRB's [State/UT-wise Number of Women and Girls Victims of Rape during 2022](https://www.data.gov.in/resource/stateut-wise-number-women-and-girls-victims-rape-during-2022), distributed through data.gov.in resource `0a096e81-5a1b-4e23-9f28-1abd1db76d16`.
 
 The supplied [source CSV](Data/raw/NCRB_DATA.3.csv) has 40 rows: 36 jurisdictions, state and UT subtotals, an all-India total, and an age-group percentage row. Only the 36 individual jurisdictions enter calculations and rankings.
 
 CSV and XML inputs use `Scripts/Common.R` as a short entry point that loads the shared data, analysis, and plotting modules. Validation checks column names, unique serial numbers and jurisdictions, complete coverage, nonnegative integer counts, and agreement between age-group counts and victim totals. Calculations include totals, averages, percentages, and rankings. The project performs no predictive modeling or causal inference.
+
+### CSV column glossary
+
+Each row in the cleaned CSV or dashboard download represents one state or union territory. Age bands include the lower bound and exclude the upper bound.
+
+| Column | Meaning |
+| --- | --- |
+| `state_ut` | State or union territory |
+| `cases_reported` | Number of reported cases |
+| `total_victims` | Number of recorded victims, including children and adults |
+| `total_child_victims`, `total_women_victims` | Victims younger than 18 and victims aged 18 or older, respectively |
+| `child_percentage` | Child victims divided by all victims, multiplied by 100. Missing when no victims were recorded. |
+| `child_below_6`, `child_6_to_12`, `child_12_to_16`, `child_16_to_18` | Counts for ages under 6, 6 to under 12, 12 to under 16, and 16 to under 18 |
+| `women_18_to_30`, `women_30_to_45`, `women_45_to_60`, `women_above_60` | Counts for ages 18 to under 30, 30 to under 45, 45 to under 60, and 60 or older |
+
+The cleaned CSV also includes `sl_no` (source serial number), `women_percentage` (adult victims as a percentage of all victims), and `case_category` (reported-case bands: under 100, 100–499, 500–999, and 1,000 or more).
 
 ### Population context
 
@@ -174,6 +190,8 @@ The [population-context CSV](Result/CSV/data/ncrb_population_context_2022.csv) j
 Delhi is matched to NCT of Delhi, and the former Dadra and Nagar Haveli and Daman and Diu populations are combined. Population and rates remain blank for Andhra Pradesh, Telangana, Jammu and Kashmir, and Ladakh because the supplied table cannot resolve their 2022 boundaries.
 
 The rate column is named `cases_per_100k_2011_population` to make its denominator explicit. It uses 2011 census population and should not be presented as a rate based on 2022 population estimates.
+
+In that file, `population_2011` gives the matched census population and `population_note` explains the match or why a denominator is unavailable.
 
 ## R features used
 
@@ -252,7 +270,7 @@ Rscript Scripts/Run_App.R
 
 Open `http://127.0.0.1:3838`. Set the `PORT` environment variable to use another port. In RStudio, `shiny::runApp("App")` also works. The app runs in an R process; the repository contains its source and a [preview](Result/previews/shiny-desktop.png).
 
-Sidebar filters update every tab, total, and download. The ranking limit affects only the ranking chart. Table search affects only the table. Empty selections show a clear message instead of a misleading national total. The app's reactive behavior is tested with `Rscript Tests/shiny.R`, which is also part of `run.R`.
+Sidebar filters update every tab, total, and download. The ranking limit affects only the ranking chart. The Age profile tab includes a table with counts and shares for each age group. Search in the Data table tab affects only that table. Empty selections show a clear message instead of a misleading national total. The app's reactive behavior is tested with `Rscript Tests/shiny.R`, which is also part of `run.R`.
 
 ## Editing this README
 
@@ -276,7 +294,16 @@ The renderer uses `knitr` directly to produce GitHub Markdown, so Pandoc is not 
 
 The [R analysis workflow](.github/workflows/r-analysis.yml) runs on pushes to `main`, pull requests, and manual dispatches. It uses a prebuilt R 4.6.2 container matching `renv.lock`, restores pinned packages from CRAN sources, removes the saved CSV results, and runs `Rscript run.R --restore --site` to rebuild and test them from scratch. It then compares the freshly rendered README with the committed version.
 
-It also renders the Quarto report, tests the Shiny server with local fixtures, and builds the browser-based application. Successful main-branch builds publish both to GitHub Pages. A successful run publishes the generated charts, PDF, HTML report, and data as the `ncrb-analysis-results` artifact, retained for 14 days. Find it under the workflow run on GitHub's Actions tab. The CI checks use local data and XML fixtures, so they require no API secret and remain independent of API availability.
+It also renders the Quarto report, tests the Shiny server with local fixtures, and builds the browser-based application. The [browser smoke test](Tests/browser/pages.spec.mjs) opens the Pages artifact in Chromium and checks the report, app startup, filters, age table, and CSV download. Main-branch builds publish to GitHub Pages after that test passes. A successful run publishes the generated charts, PDF, HTML report, and data as the `ncrb-analysis-results` artifact, retained for 14 days. Find it under the workflow run on GitHub's Actions tab. The CI checks use local data and XML fixtures, so they require no API secret and remain independent of API availability.
+
+To run the browser check locally, build `Result/site/` first. With Node.js 24 or newer and Python 3 installed, run:
+
+```sh
+cd Tests/browser
+npm ci
+npx playwright install chromium
+npm test
+```
 
 ## Folder layout
 

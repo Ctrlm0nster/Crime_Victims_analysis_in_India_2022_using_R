@@ -128,7 +128,7 @@ data |>
 
 ## Source, validation, and limitations
 
-**Source:** NCRB, *State/UT-wise Number of Women and Girls Victims of Rape during 2022*, distributed through data.gov.in resource `0a096e81-5a1b-4e23-9f28-1abd1db76d16`. Clarifications from Nagaland were pending in the source notes.
+**Source:** NCRB, [State/UT-wise Number of Women and Girls Victims of Rape during 2022](https://www.data.gov.in/resource/stateut-wise-number-women-and-girls-victims-rape-during-2022), distributed through data.gov.in resource `0a096e81-5a1b-4e23-9f28-1abd1db76d16`. Clarifications from Nagaland were pending in the source notes.
 
 The report reads `Data/raw/NCRB_DATA.3.csv` and uses the same validation and summary functions as the CSV workflow and Shiny application. Validation checks the source schema, complete coverage of 36 unique jurisdictions, nonnegative integer counts, and reconciliation of age groups with victim subtotals.
 

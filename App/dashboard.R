@@ -37,7 +37,8 @@ ui <- page_sidebar(
         title = h2(class = "filter-heading", "Filters"),
         width = 290, open = "desktop", resizable = FALSE, class = "filter-sidebar",
         gap = "1rem", padding = "1.45rem",
-        selectInput("region", "Jurisdiction type", c("All jurisdictions", "States", "Union territories")),
+        selectInput("region", "Jurisdiction type", c("All jurisdictions", "States", "Union territories"),
+                    selectize = FALSE),
         selectizeInput("states", "States and union territories", choices = sort(data$state_ut),
                        selected = sort(data$state_ut), multiple = TRUE,
                        options = list(plugins = list("remove_button"), maxItems = 36,
@@ -67,7 +68,8 @@ ui <- page_sidebar(
                                      h2("Victim ages in your selection"),
                                      checkboxInput("proportions", "Show percentage of selected victims", FALSE)),
                   plotOutput("ages", height = "360px"),
-                  p(class = "chart-note", "Age intervals include the lower bound and exclude the upper bound; 60+ includes everyone aged 60 or older.")),
+                  p(class = "chart-note", "Age intervals include the lower bound and exclude the upper bound; 60+ includes everyone aged 60 or older."),
+                  uiOutput("age_values")),
         nav_panel("Data table", div(class = "table-search", icon("magnifying-glass"),
                                      textInput("search", "Find a jurisdiction in the table", placeholder = "e.g. Rajasthan")),
                   div(class = "table-responsive", tabindex = "0", role = "region",
@@ -82,7 +84,10 @@ ui <- page_sidebar(
                   tags$article(class = "reading-card", h3("Interpretation"),
                       p("Population size, reporting practices, and administrative differences affect counts. Small totals can produce large percentages. Reported records do not measure the full incidence of sexual violence."),
                       p("Population-based rates are intentionally absent from this app: the supplied census table uses 2011 populations and cannot resolve several 2022 boundaries."),
-                      p(class = "source-note", "Source: NCRB, State/UT-wise Number of Women and Girls Victims of Rape during 2022, distributed through data.gov.in. Clarifications from Nagaland were pending in the source notes."))))
+                      p(class = "source-note", "Source: NCRB, ",
+                        tags$a(href = "https://www.data.gov.in/resource/stateut-wise-number-women-and-girls-victims-rape-during-2022",
+                               target = "_blank", rel = "noopener", "State/UT-wise Number of Women and Girls Victims of Rape during 2022"),
+                        ". Clarifications from Nagaland were pending in the source notes."))))
     ),
     tags$footer(class = "app-footer",
                 span("NCRB 2022 · 36 validated jurisdiction records"),
@@ -171,7 +176,23 @@ server <- function(input, output, session) {
             labs(x = if (proportions) "Percentage of selected victims" else "Victims") +
             chart_theme(compact)
     }, res = 100, bg = "transparent",
-    alt = "Age distribution of victims in the selected jurisdictions, with direct count or percentage labels.")
+    alt = "Age distribution of victims in the selected jurisdictions. A table below gives each age group's count and share.")
+    output$age_values <- renderUI({
+        values <- ages()
+        req(sum(values$count) > 0)
+        counts <- scales::comma(values$count, accuracy = 1)
+        shares <- sprintf("%.2f%%", values$share)
+        tags$table(class = "table age-values",
+            tags$caption("Victim counts and shares by age group"),
+            tags$thead(tags$tr(tags$th(scope = "col", "Age group"),
+                               tags$th(scope = "col", "Victims"),
+                               tags$th(scope = "col", "Share of selected victims"))),
+            tags$tbody(lapply(seq_len(nrow(values)), function(i) {
+                tags$tr(tags$th(scope = "row", as.character(values$age_group[i])),
+                        tags$td(counts[i]), tags$td(shares[i]))
+            }))
+        )
+    })
     output$table <- renderTable({
         validate(need(nrow(table_data()) > 0, "No jurisdictions match the current selection and table search."))
         table_data() |>

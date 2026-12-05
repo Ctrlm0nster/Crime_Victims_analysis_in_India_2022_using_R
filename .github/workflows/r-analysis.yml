@@ -87,14 +87,40 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload website for GitHub Pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: Result/site
 
+  browser-smoke:
+    name: Browser smoke test
+    needs: validate-and-plot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/ncrb-pages
+      - name: Extract the Pages artifact
+        run: |
+          mkdir -p Result/site
+          tar -xf "$RUNNER_TEMP/ncrb-pages/artifact.tar" -C Result/site
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Tests/browser/package-lock.json
+      - name: Test the report and dashboard in Chromium
+        working-directory: Tests/browser
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+          npm test
+
   deploy-pages:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: validate-and-plot
+    needs: browser-smoke
     runs-on: ubuntu-latest
     permissions:
       pages: write
