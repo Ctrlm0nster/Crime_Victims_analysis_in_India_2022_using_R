@@ -2,7 +2,7 @@ Package: ncrbVictimsAnalysis
 Title: Descriptive Analysis of NCRB Rape Victims Data for 2022
 Version: 1.0.0
 Description: Validates state and union territory records and generates descriptive reports.
-License: MIT
+License: file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports:

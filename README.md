@@ -14,7 +14,8 @@
   <strong><a href="https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/">Read the report</a></strong> ·
   <strong><a href="https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/app/">Open the app</a></strong> ·
   <a href="#run-the-project">Run locally</a> ·
-  <a href="#data-and-method">Data and method</a>
+  <a href="#data-and-method">Data and method</a> ·
+  <a href="LICENSE">The Unlicense</a>
 </p>
 
 <p><a href="https://github.com/Ctrlm0nster/Crime_Victims_analysis_in_India_2022_using_R/actions/workflows/r-analysis.yml"><img alt="R analysis workflow status" src="https://github.com/Ctrlm0nster/Crime_Victims_analysis_in_India_2022_using_R/actions/workflows/r-analysis.yml/badge.svg"></a></p>
@@ -311,6 +312,6 @@ Result/
 
 These records describe reported cases and victims, so they do not measure the full incidence of sexual violence. Small victim totals can produce large child-victim percentages. Raw case rankings and rates with old population denominators should not be treated as safety rankings. Clarifications from Nagaland were pending in the source notes.
 
-See [LICENSE](LICENSE) for the terms covering this project's code. Source data attribution remains with NCRB and data.gov.in.
+The project code is released under [The Unlicense](LICENSE). Source data attribution remains with NCRB and data.gov.in.
 
 The website bundles [Source Sans 3](App/www/fonts/SourceSans3-OFL.md) and [Source Serif 4](App/www/fonts/SourceSerif4-OFL.md) under the SIL Open Font License.
