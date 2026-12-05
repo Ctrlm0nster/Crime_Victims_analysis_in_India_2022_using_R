@@ -15,7 +15,9 @@ format:
     theme:
       - cosmo
       - report.scss
-    css: report.css
+    css:
+      - App/www/typography.css
+      - report.css
     toc: true
     toc-depth: 2
     number-sections: false

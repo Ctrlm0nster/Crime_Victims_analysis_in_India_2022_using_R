@@ -18,6 +18,10 @@ format_count <- function(x) scales::comma(x, accuracy = 1)
 A view of reported rape cases and victim ages across India's **28 states and 8 union territories**. All figures below are recalculated from the validated source data when this report is rendered.
 :::
 
+::: {.report-actions}
+[Open the interactive app](https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/app/)
+:::
+
 ```{r}
 #| label: headline-metrics
 #| results: asis
@@ -34,14 +38,14 @@ cat('</div>')
 A reported case can involve more than one victim. These data describe recorded cases and victims. Population size, reporting practices, and administrative differences affect comparisons between jurisdictions.
 :::
 
-[Open the interactive app](https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/app/){.btn .btn-primary}
-
 ## Findings at a glance
 
+::: {.findings-panel}
 - **`r summary$top_10_states$state_ut[1]`** recorded the highest case count: **`r format_count(summary$top_10_states$cases_reported[1])`**.
 - People aged **18 to under 30** accounted for **`r sprintf("%.2f%%", 100 * summary$age_distribution[["women_18_to_30"]] / metrics$total_all_victims)`** of victims.
 - Adults made up **`r sprintf("%.2f%%", metrics$women_victim_percentage)`** of recorded victims.
 - The 36 individual jurisdictions are included once. The four source summary rows are excluded from all totals and rankings.
+:::
 
 ## Cases and victims by jurisdiction
 
@@ -109,6 +113,7 @@ plots[[4]]
 
 The table below includes all 36 jurisdictions. For filtering and downloads, use the companion Shiny application by running `Rscript Scripts/Run_App.R` from the project root.
 
+::: {.report-table tabindex="0" role="region" aria-label="Jurisdiction totals table"}
 ```{r}
 #| label: tbl-jurisdictions
 #| tbl-cap: "Validated jurisdiction totals, ordered by reported cases."
@@ -119,6 +124,7 @@ data |>
     knitr::kable(format = "html", digits = 2, align = c("l", rep("r", 5)),
                   table.attr = 'class="table table-striped table-hover"')
 ```
+:::
 
 ## Source, validation, and limitations
 

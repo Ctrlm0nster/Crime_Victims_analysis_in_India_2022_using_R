@@ -3,7 +3,9 @@ local({
     bundle <- "Result/app-bundle"
     files <- sort(list.files(bundle, recursive = TRUE, all.files = TRUE, no.. = TRUE))
     allowed <- sort(c("app.R", "app-data.rds", "Schema.R", "logic.R", "dashboard.R",
-                      "www/style.css", "www/download.js"))
+                      "www/style.css", "www/typography.css", "www/download.js",
+                      "www/fonts/SourceSans3.woff2", "www/fonts/SourceSans3-OFL.md",
+                      "www/fonts/SourceSerif4.woff2", "www/fonts/SourceSerif4-OFL.md"))
     stopifnot(identical(files, allowed), nrow(readRDS(file.path(bundle, "app-data.rds"))) == 36,
               file.exists("Result/site/app/app.json"),
               file.exists("Result/site/shinylive-sw.js"),

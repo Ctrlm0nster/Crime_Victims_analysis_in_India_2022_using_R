@@ -2,33 +2,39 @@
 
 
 
-# Rape victims in India, 2022: analysis in R
+<div align="center">
 
-[![R analysis](https://github.com/Ctrlm0nster/Crime_Victims_analysis_in_India_2022_using_R/actions/workflows/r-analysis.yml/badge.svg)](https://github.com/Ctrlm0nster/Crime_Victims_analysis_in_India_2022_using_R/actions/workflows/r-analysis.yml)
+<p><strong>NCRB · INDIA · 2022</strong></p>
 
-[Read the published report](https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/) · [Open the interactive app](https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/app/)
+<h1>Rape victims in India, 2022</h1>
 
-An analysis of NCRB data on reported rape cases and victims across India's **28 states and 8 union territories**. The project validates the source records, calculates descriptive statistics, and produces charts showing case counts, victim ages, and the share of child victims.
+<p>A reproducible analysis in R of reported cases and victim ages across 28 states and 8 union territories.</p>
 
-[View the six-chart PDF](Result/CSV/plots/CSV_Generated_Plots.pdf) · [Read the analysis report](Result/CSV/reports/ncrb_analysis_report_2022.txt) · [Download the cleaned CSV](Result/CSV/data/ncrb_rape_data_2022_cleaned.csv)
+<p>
+  <strong><a href="https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/">Read the report</a></strong> ·
+  <strong><a href="https://ctrlm0nster.github.io/Crime_Victims_analysis_in_India_2022_using_R/app/">Open the app</a></strong> ·
+  <a href="#run-the-project">Run locally</a> ·
+  <a href="#data-and-method">Data and method</a>
+</p>
 
-![Reported rape cases in the 15 states and union territories with the highest counts, led by Rajasthan with 5,399 cases](Result/CSV/plots/plot1_top15_states_cases.png)
+<p><a href="https://github.com/Ctrlm0nster/Crime_Victims_analysis_in_India_2022_using_R/actions/workflows/r-analysis.yml"><img alt="R analysis workflow status" src="https://github.com/Ctrlm0nster/Crime_Victims_analysis_in_India_2022_using_R/actions/workflows/r-analysis.yml/badge.svg"></a></p>
+
+<p><img src="Result/previews/shiny-desktop.png" alt="Interactive NCRB 2022 dashboard with filters, headline totals, and a jurisdiction ranking" width="920"></p>
+
+</div>
 
 ## Findings
 
+<table><tr><td align="center"><strong>31,516</strong><br><sub>Reported cases</sub></td><td align="center"><strong>31,982</strong><br><sub>Victims</sub></td><td align="center"><strong>1,017</strong><br><sub>Child victims</sub></td><td align="center"><strong>3.18%</strong><br><sub>Child victim share</sub></td></tr></table>
 
-|Measure                             | 2022 total|
-|:-----------------------------------|----------:|
-|Reported cases                      |     31,516|
-|Victims                             |     31,982|
-|Child victims, under 18             |      1,017|
-|Adult victims, 18 and older         |     30,965|
-|Children as a share of all victims  |      3.18%|
-|Average reported cases per state/UT |     875.44|
+> [!IMPORTANT]
+> A case can involve more than one victim. Population size and reporting practices affect comparisons between jurisdictions.
 
 Rajasthan recorded the highest case count (5,399), followed by Uttar Pradesh (3,690) and Madhya Pradesh (3,029). Victims aged 18 to under 30 accounted for 21,063 victims, or 65.86% of the total.
 
-**Cases and victims are separate measures:** a case can involve more than one victim. These figures summarize reported records. Differences in population and reporting practices affect comparisons between jurisdictions.
+There were 30,965 adult victims (18 and older). The average was 875.44 reported cases per state or union territory.
+
+![Reported rape cases in the 15 states and union territories with the highest counts, led by Rajasthan with 5,399 cases](Result/CSV/plots/plot1_top15_states_cases.png)
 
 ## Run the project
 
@@ -117,6 +123,8 @@ The loading script writes to `Data/intermediate/`. These intermediate files are 
 
 All charts are available as 300-DPI PNGs and in a six-page PDF.
 
+[View the six-chart PDF](Result/CSV/plots/CSV_Generated_Plots.pdf) · [Read the analysis report](Result/CSV/reports/ncrb_analysis_report_2022.txt) · [Download the cleaned CSV](Result/CSV/data/ncrb_rape_data_2022_cleaned.csv)
+
 | Chart | What it shows |
 | --- | --- |
 | [Reported cases](Result/CSV/plots/plot1_top15_states_cases.png) | The 15 states/UTs with the highest reported case counts |
@@ -194,6 +202,8 @@ Rscript Tests/runner.R
 
 ## Quarto report and Shiny application
 
+[Report preview](Result/previews/quarto-report.png) · [Mobile app preview](Result/previews/shiny-mobile.png) · [ShinyLive preview](Result/previews/shinylive-online.png)
+
 The [Quarto document](report.qmd) combines the findings, all six charts, a jurisdiction table, and the methods in a self-contained HTML report. The [Shiny app](App/app.R) provides jurisdiction filters, metric rankings, age profiles, table search, and a CSV download for the current selection. Both read the validated local data and require no API key.
 
 Render the report with [Quarto CLI](https://quarto.org/docs/get-started/) installed:
@@ -230,7 +240,7 @@ Sidebar filters update every tab, total, and download. The ranking limit affects
 
 ## Editing this README
 
-[README.Rmd](README.Rmd) is the editable source for this page. Its R chunks read the generated dashboard summary to build the findings table. GitHub displays the rendered `README.md`; it does not execute R chunks itself.
+[README.Rmd](README.Rmd) is the editable source for this page. Its R chunks read the generated dashboard summary to populate the headline totals and findings. GitHub displays the rendered `README.md`; it does not execute R chunks itself.
 
 After changing the source or analysis results, render the README from the project root:
 
@@ -302,3 +312,5 @@ Result/
 These records describe reported cases and victims, so they do not measure the full incidence of sexual violence. Small victim totals can produce large child-victim percentages. Raw case rankings and rates with old population denominators should not be treated as safety rankings. Clarifications from Nagaland were pending in the source notes.
 
 See [LICENSE](LICENSE) for the terms covering this project's code. Source data attribution remains with NCRB and data.gov.in.
+
+The website bundles [Source Sans 3](App/www/fonts/SourceSans3-OFL.md) and [Source Serif 4](App/www/fonts/SourceSerif4-OFL.md) under the SIL Open Font License.
